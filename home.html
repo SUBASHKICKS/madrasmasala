@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madras Masala - Home</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <nav class="navbar">
+      <div class="logo">Madras Masala</div>
+      <ul class="nav-links">
+        <li><a href="home.html">Home</a></li>
+        <li><a href="product.html">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html">Cart</a></li>
+        <li><a href="login.html">Login</a></li>
+         <li><a href="reg.html">Registration</a></li>
+        
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-text">
+        <h1 style="color: #3b1f1f;">Authentic South Indian Flavors</h1>
+        <p>Order your favorite dishes delivered to your door</p>
+        <a href="product.html" class="btn">Shop Now</a>
+      </div>
+    </section>
+  </header>
+
+  <main>
+    <section class="products">
+      <h2>Popular Dishes</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <img src="dosa.jpg" alt="Dosa">
+          <h3>Masala Dosa</h3>
+          <p>₹80</p>
+        </div>
+        <div class="product-card">
+          <img src="idli.jpg" alt="Idli">
+          <h3>Idli Vada</h3>
+          <p>₹60</p>
+        </div>
+        <div class="product-card">
+          <img src="biriyani.jpg" alt="Biriyani">
+          <h3>Chettinad Biriyani</h3>
+          <p>₹150</p>
+        </div>
+        <div class="product-card">
+          <img src="coffee.jpg" alt="Coffee">
+          <h3>Filter Coffee</h3>
+          <p>₹30</p>
+        </div>
+        <div class="product-card">
+          <img src="uttapam.jpg" alt="Uttapam">
+          <h3>Uttapam</h3>
+          <p>₹70</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Madras Masala. All rights reserved.</p>
+  </footer>
+
+  <!-- Popup element -->
+  <div class="popup" id="popup">Added to cart!</div>
+
+  <style>
+    .popup {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #28a745;
+      color: #fff;
+      padding: 15px 20px;
+      border-radius: 8px;
+      font-size: 16px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease, transform 0.4s ease;
+      transform: translateY(-20px);
+      z-index: 1000;
+    }
+    .popup.show {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  </style>
+
+  <script>
+    const popup = document.getElementById('popup');
+
+    // Check for login success
+    if (window.location.search.includes('login=success')) {
+      popup.textContent = 'Login successful!';
+      popup.classList.add('show');
+      setTimeout(() => {
+        popup.classList.remove('show');
+      }, 3000);
+      history.replaceState(null, null, window.location.pathname);
+    }
+  </script>
+
+</body>
+</html>

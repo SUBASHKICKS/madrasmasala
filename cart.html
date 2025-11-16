@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cart - Madras Masala</title>
+  <link rel="stylesheet" href="cart.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">Madras Masala</div>
+    <ul class="nav-links">
+      <li><a href="home.html">Home</a></li>
+      <li><a href="product.html">Products</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+      <li><a href="cart.html" class="active">Cart</a></li>
+      <li><a href="login.html">Login</a></li>
+      <li><a href="reg.html">Registration</a></li>
+    </ul>
+  </header>
+
+  <main class="cart-section">
+    <h1>Your Cart</h1>
+    <div class="cart-container">
+
+      <table class="cart-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="cart-body">
+          <!-- Items will be injected by JS -->
+        </tbody>
+      </table>
+
+      <div class="cart-summary">
+        <h2 id="grand-total">Total: ₹0</h2>
+        <button onclick="checkout()">Proceed to Checkout</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Madras Masala. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+    const cartBody = document.getElementById('cart-body');
+    const grandTotalEl = document.getElementById('grand-total');
+
+    function renderCart() {
+      cartBody.innerHTML = ''; // clear old
+      let grandTotal = 0;
+
+      cart.forEach((item, index) => {
+        if (!item.qty) item.qty = 1;
+        let itemTotal = item.qty * item.price;
+        grandTotal += itemTotal;
+
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${item.name}</td>
+          <td><input type="number" min="1" value="${item.qty}" data-index="${index}" class="qty-input"/></td>
+          <td>₹${item.price}</td>
+          <td>₹${itemTotal}</td>
+          <td><button class="remove-btn" data-index="${index}">Remove</button></td>
+        `;
+        cartBody.appendChild(row);
+      });
+
+      grandTotalEl.textContent = 'Total: ₹' + grandTotal;
+
+      // Attach events
+      document.querySelectorAll('.qty-input').forEach(input => {
+        input.addEventListener('change', updateQty);
+      });
+
+      document.querySelectorAll('.remove-btn').forEach(btn => {
+        btn.addEventListener('click', removeItem);
+      });
+    }
+
+    function updateQty(e) {
+      const index = e.target.dataset.index;
+      let newQty = parseInt(e.target.value);
+      if (isNaN(newQty) || newQty < 1) newQty = 1;
+      cart[index].qty = newQty;
+      saveCart();
+      renderCart();
+    }
+
+    function removeItem(e) {
+      const index = e.target.dataset.index;
+      cart.splice(index, 1); // remove from array
+      saveCart();
+      renderCart();
+    }
+
+    function saveCart() {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    }
+
+    function checkout() {
+      // Build WhatsApp message from cart (client-side only)
+      let message = "Order Details:\n";
+      let total = 0;
+      cart.forEach((item) => {
+        if (!item.qty) item.qty = 1;
+        let subtotal = item.price * item.qty;
+        total += subtotal;
+        message += "- " + item.name + " (Qty: " + item.qty + ") - ₹" + subtotal.toFixed(2) + "\n";
+      });
+      message += "Total: ₹" + total.toFixed(2);
+      let encodedMessage = encodeURIComponent(message);
+      let whatsappUrl = "https://wa.me/919765398592?text=" + encodedMessage;
+      
+      // Clear cart
+      localStorage.removeItem('cart');
+      
+      // Redirect to WhatsApp
+      window.open(whatsappUrl, '_blank');
+    }
+
+    // Initial render
+    renderCart();
+  </script>
+
+</body>
+</html>

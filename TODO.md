@@ -1,0 +1,8 @@
+- [x] Update home.html: Fix title and color
+- [x] Update product.html: Add ₹ to prices, fix login href, add Cart link
+- [x] Update about.html: Add Cart link
+- [x] Update contact.html: Add Cart link
+- [x] Update reg.html: Add Cart and Login links
+- [x] Update login.html: Add full nav links
+- [x] Update cart.html: Add About link
+- [x] Add admin panel: Create admin.php, admin.css, manage_products.php, manage_orders.php, manage_users.php, update import.sql for orders status
